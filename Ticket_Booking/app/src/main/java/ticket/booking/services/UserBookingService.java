@@ -24,11 +24,24 @@ public class UserBookingService {
         userList = objectMapper.readValue(users, new TypeReference<List<User>>() {});
     }
 
-    public boolean loginUser(){
+    public Boolean loginUser(){
         Optional<User> foundUser = userList.stream().filter(user1 -> {
             return user1.getName().equals(user.getName()) && UserServiceUtil.checkPassword(user.getPassword(), user1.getHashedPassword());
         }).findFirst();
 
         return foundUser.isPresent();
+    }
+
+    public Boolean signUp(User user1) throws IOException {
+        userList.add(user1);
+        saveUserListToFile();
+        return Boolean.TRUE;
+    }
+
+    //json --> object = Desrialization
+    //object --> json = Serialization
+    private void saveUserListToFile() throws IOException {
+        File usersFile = new File(USERS_PATH);
+        objectMapper.writeValue(usersFile, userList);
     }
 }

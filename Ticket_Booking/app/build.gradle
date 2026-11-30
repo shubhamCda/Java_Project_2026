@@ -21,6 +21,7 @@ dependencies {
     implementation libs.guava
     // Source: https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind
     implementation ("com.fasterxml.jackson.core:jackson-databind:2.0.1")
+    implementation 'org.mindrot:jbcrypt:0.4'
 }
 
 testing {

@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequiredArgsConstructor //Base url path for all handler methods
-@RequestMapping("/api/users")
+@RequiredArgsConstructor
+@RequestMapping("/api/users")//Base url path for all handler methods
 public class UserController {
 
     private final UserService userService;

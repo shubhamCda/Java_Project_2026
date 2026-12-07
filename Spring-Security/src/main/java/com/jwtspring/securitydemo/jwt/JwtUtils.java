@@ -1,7 +1,10 @@
 package com.jwtspring.securitydemo.jwt;
 
 
+import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.MalformedJwtException;
+import io.jsonwebtoken.UnsupportedJwtException;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.http.HttpServletRequest;
@@ -14,6 +17,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
+import javax.crypto.SecretKey;
 import java.security.Key;
 import java.util.Date;
 
@@ -46,13 +50,12 @@ public class JwtUtils {
     }
 
 
-    public String generateTokenFromUser(Authentication authentication) {
+    public String generateTokenFromUsername(UserDetails userDetails) {
 
-        UserDetails userPrincipal =
-                (UserDetails) authentication.getPrincipal();
+        String username = userDetails.getUsername();
 
         return Jwts.builder()
-                .subject(userPrincipal.getUsername())
+                .subject(username)
                 .issuedAt(new Date())
                 .expiration(new Date(
                         (new Date()).getTime() + jwtExpirationMs
@@ -61,11 +64,48 @@ public class JwtUtils {
                 .compact();
     }
 
+
+    public String getUserFromJwtToken(String token) {
+
+        return Jwts.parser()
+                .verifyWith((SecretKey) getSigningKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .getSubject();
+    }
+
+
     private Key getSigningKey() {
         return Keys.hmacShaKeyFor(
                 Decoders.BASE64.decode(jwtSecret)
         );
     }
+
+
+    public boolean validateJwtToken(String authToken) {
+        try {
+            Jwts.parser()
+                    .verifyWith((SecretKey) getSigningKey())
+                    .build()
+                    .parseSignedClaims(authToken);
+
+            return true;
+
+        } catch (MalformedJwtException e) {
+            System.out.println("Invalid JWT token");
+        } catch (ExpiredJwtException e) {
+            System.out.println("JWT token is expired");
+        } catch (UnsupportedJwtException e) {
+            System.out.println("JWT token is unsupported");
+        } catch (IllegalArgumentException e) {
+            System.out.println("JWT claims string is empty");
+        }
+
+        return false;
+    }
+
+
 
 }
 

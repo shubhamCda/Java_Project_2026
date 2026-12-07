@@ -38,7 +38,7 @@ public class UserBookingService {
         return Boolean.TRUE;
     }
 
-    //json --> object = Desrialization
+    //json --> object = Deserialization
     //object --> json = Serialization
     private void saveUserListToFile() throws IOException {
         File usersFile = new File(USERS_PATH);

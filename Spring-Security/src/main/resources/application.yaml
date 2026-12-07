@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: Spring-Security
+    app:
+      jwtSecret: your-secret-key-here
+      jwtExpirationMs: 86400000

@@ -2,5 +2,5 @@ spring:
   application:
     name: Spring-Security
     app:
-      jwtSecret: your-secret-key-here
+      jwtSecret: mysecretkey123
       jwtExpirationMs: 86400000

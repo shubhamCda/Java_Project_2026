@@ -2,5 +2,5 @@ spring:
   application:
     name: ecom-order-service
 
-  server:
-    port: 8080
+server:
+  port: 8080
